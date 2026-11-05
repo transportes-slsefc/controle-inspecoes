@@ -1291,7 +1291,7 @@ nav.tabs [hidden] { display:none !important; }
     'Lâmpada queimada',
     'Filtro de ar condicionado com sujidade',
     'Campainha de solicitação de parada não aciona',
-    'Ruído anormal na correia'
+    'Ruído anormal correia ar condicionado'
   ];
   // Itens que geram [INTERDIÇÃO] automaticamente quando marcados (os nomes devem ser iguais aos de FALHAS_COMUNS).
   var FALHAS_INTERDICAO = [
@@ -1300,7 +1300,8 @@ nav.tabs [hidden] { display:none !important; }
     'Botões de solicitação de parada não funcionam',
     'Extintor despressurizado',
     'Sirene de ré com defeito',
-    'Lâmpada queimada'
+    'Lâmpada queimada',
+    'Ruído anormal correia ar condicionado'
   ];
   var FALHAS_5S = [
     'Mobiliário avariado (cadeira/banco)',
@@ -4485,7 +4486,7 @@ nav.tabs [hidden] { display:none !important; }
 (function(){
   // Atualização automática: o atalho na tela inicial guarda a página antiga; aqui o app confere
   // se saiu versão nova e recarrega sozinho (ou avisa, se você estiver no meio de um registro).
-  var APP_BUILD = '20261105002811';
+  var APP_BUILD = '20261105002922';
   var checking = false;
   function check(){
     if(checking || location.protocol === 'file:') return;
