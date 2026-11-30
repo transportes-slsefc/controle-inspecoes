@@ -845,7 +845,7 @@ nav.tabs [hidden] { display:none !important; }
       <div class="roster-foot">
         <p class="hint" id="panelScopeNote" style="margin:0; flex:1; min-width:200px;"></p>
         <div style="text-align:right;">
-          <button type="button" class="ghost-btn" id="exportExcelBtn" style="margin-left:0;">Exportar Excel</button>
+          <button type="button" class="ghost-btn" id="exportExcelBtn" style="margin-left:0;">Exportar Excel (com os filtros)</button>
           <div class="form-msg" id="exportMsg" style="margin-top:4px; font-size:11.5px;"></div>
         </div>
       </div>
@@ -1994,6 +1994,7 @@ nav.tabs [hidden] { display:none !important; }
     if(fs) ftParts.push(fs==='ok' ? 'feitos no mês' : 'pendentes no mês');
     if(fu3) ftParts.push(fu3==='ok' ? 'com inspeção em 3 meses' : 'sem inspeção em 3 meses');
     document.getElementById('rosterTitle').textContent = ftParts.length ? ('Veículos: ' + ftParts.join(', ')) : 'Veículos';
+    lastPainelExport = { rows: filtered, cycleLabel: cycleLabel, filtros: ftParts.concat(rawQ ? ['busca "' + rawQ + '"'] : []).join(', ') };
     document.getElementById('clearFiltersBtn').style.display = (ftParts.length || rawQ) ? 'inline-block' : 'none';
     var clrBtn = document.getElementById('searchClear');
     if(clrBtn) clrBtn.style.display = document.getElementById('searchInput').value ? 'block' : 'none';
@@ -4014,6 +4015,9 @@ nav.tabs [hidden] { display:none !important; }
     return out;
   }
 
+  // Exporta exatamente o que o Painel está mostrando: os veículos com os filtros atuais
+  // (aba 1) e todas as inspeções desses veículos (aba 2).
+  var lastPainelExport = { rows: [], cycleLabel: '', filtros: '' };
   document.getElementById('exportExcelBtn').addEventListener('click', function(){
     var msg = document.getElementById('exportMsg');
     if(typeof XLSX === 'undefined'){
@@ -4021,23 +4025,52 @@ nav.tabs [hidden] { display:none !important; }
       msg.className = 'form-msg err';
       return;
     }
-    var rows = buildExportRows();
-    if(!rows.length){
-      msg.textContent = 'Nenhum dado para exportar ainda.';
+    renderPainel();
+    var vs = lastPainelExport.rows;
+    if(!vs.length){
+      msg.textContent = 'Nenhum veículo com esses filtros.';
       msg.className = 'form-msg err';
       return;
     }
-    var ws = XLSX.utils.json_to_sheet(rows);
-    delete ws['!autofilter'];
-    ws['!cols'] = [{wch:11},{wch:10},{wch:10},{wch:32},{wch:14},{wch:11},{wch:20},{wch:16},{wch:16},{wch:9},{wch:13},{wch:20},{wch:34},{wch:15},{wch:12},{wch:40}];
+    var cl = lastPainelExport.cycleLabel;
+    var veic = vs.map(function(r){
+      var o = {
+        'Placa': r.p || '', 'TAG/Frota': r.t != null ? r.t : '', 'Categoria': r.c==='C' ? 'Coletivo' : 'Leve',
+        'Empresa': r.e || '', 'Última inspeção': r.last ? fmtDateBR(r.last.d) : ''
+      };
+      o['Situação ' + cl] = r.doneInCycle ? 'Feito' : 'Pendente';
+      o['Últimos 3 meses'] = r.doneLast3 ? 'Sim' : 'Não';
+      o['Nº SAP (última)'] = r.last && r.last.sapN ? r.last.sapN : '';
+      o['Observações (última)'] = r.last && r.last.obs ? r.last.obs : '';
+      return o;
+    });
+    var insp = [];
+    vs.forEach(function(v){
+      allHistoricoForPlaca(v.p).forEach(function(h){
+        insp.push({
+          'Placa': v.p, 'TAG/Frota': v.t != null ? v.t : '', 'Categoria': v.c==='C' ? 'Coletivo' : 'Leve', 'Empresa': v.e || '',
+          'Data Inspeção': h.d ? fmtDateBR(h.d) : '', 'Período': h.per || '', 'Tipo': h.tipo || '',
+          'Inspetor': h.insp || '', 'Observações': h.obs || '',
+          'Data Cadastro SAP': h.sapD ? fmtDateBR(h.sapD) : '', 'Nº SAP': h.sapN || '',
+          'Localidade': h.loc || '', 'Local': h.local || '', 'Foto': h.fotoUrl || ''
+        });
+      });
+    });
     var wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'Inspeções');
+    var ws1 = XLSX.utils.json_to_sheet(veic);
+    ws1['!cols'] = [{wch:11},{wch:10},{wch:10},{wch:18},{wch:15},{wch:16},{wch:15},{wch:16},{wch:50}];
+    XLSX.utils.book_append_sheet(wb, ws1, 'Veículos');
+    var ws2 = XLSX.utils.json_to_sheet(insp.length ? insp : [{ 'Placa': 'Nenhuma inspeção registrada para esses veículos' }]);
+    ws2['!cols'] = [{wch:11},{wch:10},{wch:10},{wch:18},{wch:13},{wch:9},{wch:22},{wch:22},{wch:50},{wch:15},{wch:12},{wch:16},{wch:16},{wch:40}];
+    XLSX.utils.book_append_sheet(wb, ws2, 'Inspeções');
+    var filtros = XLSX.utils.aoa_to_sheet([['Exportado em', fmtDateBR(todayYMD())], ['Mês de referência', cl], ['Filtros', lastPainelExport.filtros || 'nenhum'], ['Veículos', vs.length], ['Inspeções', insp.length]]);
+    filtros['!cols'] = [{wch:18},{wch:60}];
+    XLSX.utils.book_append_sheet(wb, filtros, 'Filtros');
     var wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
     var blob = new Blob([wbout], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
-
     try{
-      browserDownload('inspecoes-veiculares-' + todayYMD() + '.xlsx', blob);
-      msg.textContent = rows.length + ' linhas exportadas.';
+      browserDownload('painel-veiculos-' + todayYMD() + '.xlsx', blob);
+      msg.textContent = vs.length + ' veículo(s) e ' + insp.length + ' inspeção(ões) exportados.';
       msg.className = 'form-msg ok';
     } catch(err){
       msg.textContent = 'Não foi possível salvar o arquivo.';
@@ -4486,7 +4519,7 @@ nav.tabs [hidden] { display:none !important; }
 (function(){
   // Atualização automática: o atalho na tela inicial guarda a página antiga; aqui o app confere
   // se saiu versão nova e recarrega sozinho (ou avisa, se você estiver no meio de um registro).
-  var APP_BUILD = '20261105002922';
+  var APP_BUILD = '20261130113034';
   var checking = false;
   function check(){
     if(checking || location.protocol === 'file:') return;
