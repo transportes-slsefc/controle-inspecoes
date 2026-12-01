@@ -56,8 +56,8 @@
   .item p b{display:inline-block;font-weight:700;color:#55605b;text-transform:uppercase;font-size:10.5px;letter-spacing:.8px;margin-right:6px;padding:1px 6px;border-radius:4px;background:#ece4d8;vertical-align:1px}
 
   /* footer */
-  .foot{position:absolute;left:0;right:0;top:856px;display:flex;justify-content:center;align-items:center;gap:34px;font-weight:500;font-size:20px;letter-spacing:4px;color:#2c3834}
-  .foot .ln{width:84px;height:1.5px;background:#5c6a65}
+  .foot{position:absolute;left:0;right:0;top:856px;display:flex;justify-content:center;align-items:center;gap:26px;font-weight:500;font-size:17px;letter-spacing:3px;color:#2c3834}
+  .foot .ln{width:40px;height:1.5px;background:#5c6a65}
   .foot .bar{width:2px;height:26px;background:#2c3834}
 </style>
 </head>
@@ -89,19 +89,36 @@
     </defs>
     <g clip-path="url(#heroClip)">
       <rect width="780" height="262" fill="url(#sky)"/>
-      <circle cx="610" cy="96" r="110" fill="url(#sun)"/>
-      <circle cx="610" cy="96" r="30" fill="#fff3d2"/>
+      <circle cx="470" cy="70" r="100" fill="url(#sun)"/>
+      <circle cx="470" cy="70" r="26" fill="#fff3d2"/>
       <!-- distant hills -->
       <path d="M100 150 C200 110 260 130 340 112 C430 92 500 128 580 110 C660 94 720 116 780 104 V262 H100Z" fill="#9fbf9c" opacity=".75"/>
       <path d="M100 172 C190 142 280 160 370 140 C470 120 560 158 660 138 C720 128 760 136 780 132 V262 H100Z" fill="#5f9a76"/>
-      <!-- trees -->
-      <g fill="#2f6e54">
-        <ellipse cx="250" cy="150" rx="16" ry="22"/><rect x="248" y="160" width="4" height="16"/>
-        <ellipse cx="282" cy="156" rx="11" ry="16"/>
-        <ellipse cx="705" cy="132" rx="15" ry="21"/><rect x="703" y="142" width="4" height="14"/>
-        <ellipse cx="735" cy="138" rx="11" ry="15"/>
+      <!-- background: oficina + lavador -->
+      <g font-family="Outfit,sans-serif" font-weight="800" text-anchor="middle">
+        <!-- OFICINA -->
+        <rect x="165" y="110" width="168" height="82" fill="#efe3cc"/>
+        <path d="M162 112 V100 L190 88 V100 L218 88 V100 L246 88 V100 L274 88 V100 L302 88 V100 L330 88 V100 L336 98 V112Z" fill="#0f5c48"/>
+        <path d="M190 88 V100 M218 88 V100 M246 88 V100 M274 88 V100 M302 88 V100" stroke="#9fd0c0" stroke-width="2"/>
+        <rect x="203" y="115" width="92" height="17" rx="3" fill="#ebaf2e"/>
+        <text x="249" y="128" font-size="12" fill="#0e1e40" letter-spacing="1.5">OFICINA</text>
+        <g fill="#c6ccce"><rect x="174" y="138" width="64" height="54"/><rect x="260" y="138" width="64" height="54"/></g>
+        <g stroke="#a9b0b3" stroke-width="1.2"><path d="M174 145 H238 M174 152 H238 M174 159 H238 M174 166 H238 M260 145 H324 M260 152 H324 M260 159 H324 M260 166 H324"/></g>
+        <!-- LAVADOR -->
+        <rect x="588" y="116" width="176" height="76" fill="#efe3cc"/>
+        <rect x="582" y="106" width="188" height="11" rx="2" fill="#0f5c48"/>
+        <rect x="604" y="134" width="104" height="58" fill="#233b4a"/>
+        <rect x="604" y="134" width="104" height="5" fill="#0f5c48"/>
+        <g fill="#7cc6e6"><rect x="616" y="140" width="8" height="40" rx="4"/><rect x="688" y="140" width="8" height="40" rx="4"/></g>
+        <g stroke="#bfe6f7" stroke-width="1.6" stroke-linecap="round" opacity=".9">
+          <path d="M634 142 V150 M644 142 V152 M654 142 V149 M664 142 V153 M674 142 V150"/>
+        </g>
+        <g fill="#bfe6f7"><circle cx="639" cy="156" r="1.6"/><circle cx="659" cy="158" r="1.6"/><circle cx="669" cy="155" r="1.4"/><circle cx="649" cy="160" r="1.4"/></g>
+        <rect x="616" y="119" width="86" height="13" rx="3" fill="#ebaf2e"/>
+        <text x="665" y="129.5" font-size="10.5" fill="#0e1e40" letter-spacing="1.2">LAVADOR</text>
+        <path d="M627 121.5 Q631 126 631 128 A3.2 3.2 0 0 1 624.6 128 Q624.6 126 627 121.5Z" fill="#0e1e40"/>
+        <rect x="720" y="134" width="32" height="22" rx="2" fill="#9fc3cf"/><path d="M736 134 V156" stroke="#efe3cc" stroke-width="2"/>
       </g>
-      
       <!-- road -->
       <path d="M100 196 C300 180 560 182 780 176 V262 H100Z" fill="url(#road)"/>
       <path d="M100 192 C300 177 560 179 780 173" stroke="#cfc6b4" stroke-width="3" fill="none"/>
@@ -217,7 +234,7 @@
       </div>
       <div class="item">
         <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#0b4a3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 L40 11 V23 Q40 36 24 43 Q8 36 8 23 V11Z"/><path d="M17 24 L22 29 L31 19"/></svg></div>
-        <div><h3>Pontualidade e segurança operacional</h3><p><b>Coletivos</b> pontualidade <strong>acima da meta</strong> no turno noturno. <strong>311 inspeções</strong> e <strong>162 desvios</strong> registrados, com acompanhamento das ações corretivas.</p></div>
+        <div><h3>Pontualidade e segurança operacional</h3><p><b>Coletivos</b> pontualidade <strong>acima da meta</strong> no turno noturno. <strong>311 inspeções</strong> e <strong>162 desvios</strong> em veículos e condutores, com ações corretivas acompanhadas.</p></div>
       </div>
       <div class="item">
         <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#0b4a3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6 H30 L38 14 V42 H12Z"/><path d="M30 6 V14 H38"/><path d="M18 24 L22 28 L31 19"/><path d="M18 35 H32"/></svg></div>
@@ -225,7 +242,7 @@
       </div>
       <div class="item">
         <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#0b4a3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="6"/><circle cx="33" cy="16" r="6"/><path d="M5 40 Q5 27 16 27 Q24 27 25 34"/><path d="M23 34 Q24 27 33 27 Q43 27 43 40"/></svg></div>
-        <div><h3>Governança com fornecedores e clientes</h3><p><b>Todos os contratos</b> <strong>reuniões mensais de performance</strong>, análise de desvios, planos de ação e alinhamento com as áreas clientes.</p></div>
+        <div><h3>Governança com fornecedores e clientes</h3><p><b>Todos os contratos</b> <strong>reuniões mensais de performance</strong>, planos de ação e acompanhamento de prazos e entregas, alinhados às áreas clientes.</p></div>
       </div>
     </div>
   </section>
@@ -250,7 +267,7 @@
       </div>
       <div class="item">
         <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#8a5d12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 8 Q40 8 40 20 L26 34 L14 22Z"/><circle cx="31" cy="17" r="3"/><path d="M14 22 L7 22 L13 15 L20 15"/><path d="M26 34 L26 41 L33 35 L33 28"/><path d="M12 30 Q6 32 6 42 Q16 42 18 36"/></svg></div>
-        <div><h3>Dados como alavanca de resultados</h3><p><b>Coletivos e leves</b> transformar oportunidades (<strong>vagas ociosas</strong>, <strong>compartilhamento de rotas</strong>) em ações estruturadas e implementadas com mais agilidade.</p></div>
+        <div><h3>Dados como alavanca de resultados</h3><p><b>Coletivos e leves</b> transformar oportunidades (<strong>vagas ociosas</strong>, <strong>compartilhamento de rotas</strong>) em ações estruturadas e concluir as iniciativas de redução de custos em andamento.</p></div>
       </div>
       <div class="item">
         <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#8a5d12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 Q34 18 34 25 A10 10 0 0 1 14 25 Q14 18 24 5Z"/><path d="M8 40 Q12 37 16 40 T24 40 T32 40 T40 40"/><path d="M20 26 Q20 30 24 31"/></svg></div>
@@ -265,7 +282,7 @@
 
   <!-- FOOTER -->
   <div class="foot">
-    <div class="ln"></div><span>EFICIÊNCIA OPERACIONAL</span><div class="bar"></div><span>SEGURANÇA</span><div class="bar"></div><span>QUALIDADE DOS DADOS</span><div class="ln"></div>
+    <div class="ln"></div><span>SEGURANÇA</span><div class="bar"></div><span>EFICIÊNCIA OPERACIONAL</span><div class="bar"></div><span>EXPERIÊNCIA DO USUÁRIO</span><div class="bar"></div><span>OTIMIZAÇÃO DE CUSTOS</span><div class="ln"></div>
   </div>
 
   <svg class="corner" viewBox="0 0 260 120"><path d="M260 0 C220 60 140 100 0 120 H260Z" fill="#0b4a3a"/><path d="M260 30 C230 72 170 104 80 120 H260Z" fill="#0f6b52"/></svg>
