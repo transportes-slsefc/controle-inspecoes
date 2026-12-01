@@ -34,25 +34,26 @@
   .rule{position:absolute;left:58px;top:250px;width:100px;height:5px;border-radius:3px;background:var(--gold)}
 
   /* cards */
-  .card{position:absolute;top:288px;width:726px;height:516px;background:var(--card);border:1.5px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 22px rgba(40,30,10,.05)}
+  .card{position:absolute;top:282px;width:726px;height:550px;display:flex;flex-direction:column;background:var(--card);border:1.5px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 22px rgba(40,30,10,.05)}
   .card.l{left:52px}.card.r{left:814px;width:736px}
-  .head{height:78px;display:flex;align-items:center;gap:26px;padding:0 36px}
+  .head{flex:none;height:64px;display:flex;align-items:center;gap:26px;padding:0 36px}
   .l .head{background:var(--green);color:#fff}
   .r .head{background:linear-gradient(90deg,#d99a22,#e8b54a);color:#14332b}
-  .head h2{font-weight:700;font-size:34px;letter-spacing:-.2px}
-  .head svg{width:56px;height:56px;flex:none}
-  .items{padding:8px 30px 0 44px}
-  .item{display:flex;gap:28px;padding:15px 0;border-bottom:1.5px solid var(--line);align-items:flex-start}
+  .head h2{font-weight:700;font-size:29px;letter-spacing:-.2px}
+  .head svg{width:44px;height:44px;flex:none}
+  .items{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding:4px 30px 6px 36px}
+  .item{display:flex;gap:20px;padding:7px 0;border-bottom:1.5px solid var(--line);align-items:flex-start}
   .item:last-child{border-bottom:0}
-  .ic{flex:none;width:100px;height:92px;border-radius:18px;background:var(--tile);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.02),0 2px 6px rgba(80,60,20,.06)}
-  .ic svg{width:58px;height:58px}
-  .item h3{font-weight:700;font-size:26px;color:var(--green);letter-spacing:-.2px;margin-bottom:5px;line-height:1.1}
-  .item p{font-size:18px;line-height:1.36;color:#303a36}
+  .ic{flex:none;width:62px;height:62px;border-radius:14px;margin-top:2px;background:var(--tile);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.02),0 2px 6px rgba(80,60,20,.06)}
+  .ic svg{width:36px;height:36px}
+  .item h3{font-weight:700;font-size:21px;color:var(--green);letter-spacing:-.2px;margin-bottom:3px;line-height:1.1}
+  .item p{font-size:15.5px;line-height:1.34;color:#303a36}
   .item p strong{font-weight:700;color:var(--green)}
   .r .item p strong{color:var(--gold-d)}
+  .item p b{font-weight:700;color:#55605b;text-transform:uppercase;font-size:12.5px;letter-spacing:1px;margin-right:3px}
 
   /* footer */
-  .foot{position:absolute;left:0;right:0;top:836px;display:flex;justify-content:center;align-items:center;gap:34px;font-weight:500;font-size:20px;letter-spacing:4px;color:#2c3834}
+  .foot{position:absolute;left:0;right:0;top:852px;display:flex;justify-content:center;align-items:center;gap:34px;font-weight:500;font-size:20px;letter-spacing:4px;color:#2c3834}
   .foot .ln{width:84px;height:1.5px;background:#5c6a65}
   .foot .bar{width:2px;height:26px;background:#2c3834}
 </style>
@@ -135,7 +136,7 @@
     <div class="area"><b>SERVIÇOS OPERACIONAIS</b><i>Coordenação de Transporte</i></div>
   </div>
   <h1>Retrospectiva <em>2026</em></h1>
-  <div class="sub">Principais avanços e pontos de melhoria</div>
+  <div class="sub">Coletivos e frota leve: avanços e pontos de melhoria</div>
   <div class="rule"></div>
 
   <!-- LEFT CARD -->
@@ -149,25 +150,24 @@
     </div>
     <div class="items">
       <div class="item">
-        <div class="ic"><svg viewBox="0 0 48 48" fill="#0b4a3a"><rect x="6" y="34" width="6" height="8" rx="1.5"/><rect x="16" y="27" width="6" height="15" rx="1.5"/><rect x="26" y="20" width="6" height="22" rx="1.5"/><rect x="36" y="11" width="6" height="31" rx="1.5"/></svg></div>
-        <div>
-          <h3>Otimização da frota e redução de custos</h3>
-          <p>Programação extra ajustada à demanda: de <strong>R$&nbsp;90&nbsp;mil para R$&nbsp;50&nbsp;mil/mês</strong> (<strong>−R$&nbsp;40&nbsp;mil/mês</strong>). Ocupação subiu de <strong>66,21% para 68,19%</strong> em novembro, após 5 meses de queda.</p>
-        </div>
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#0b4a3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g fill="#0b4a3a" stroke="none"><rect x="6" y="34" width="6" height="8" rx="1.5"/><rect x="16" y="27" width="6" height="15" rx="1.5"/><rect x="26" y="20" width="6" height="22" rx="1.5"/><rect x="36" y="11" width="6" height="31" rx="1.5"/></g></svg></div>
+        <div><h3>Redução de custos e ocupação</h3><p><b>Coletivos:</b> programação extra de <strong>R$&nbsp;90&nbsp;mil para R$&nbsp;50&nbsp;mil/mês</strong> (<strong>−R$&nbsp;40&nbsp;mil/mês</strong>). Ocupação revertida após 5 meses de queda: de <strong>66,21% para 68,19%</strong> em novembro, com redimensionamento de veículos, rotas e pontos.</p></div>
+      </div>
+      <div class="item">
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#0b4a3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8 A10 10 0 0 0 26 22 L8 40 L12 44 L30 26 A10 10 0 0 0 44 18 L37 21 L32 16 L35 9Z"/></svg></div>
+        <div><h3>Gestão da manutenção</h3><p><b>Leves:</b> acompanhamento mais próximo das manutenções preventivas e corretivas, com <strong>maior controle sobre os veículos indisponíveis</strong>.</p></div>
       </div>
       <div class="item">
         <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#0b4a3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="25" r="16"/><path d="M24 15 V25 L31 29"/><path d="M19 5 H29"/><path d="M24 5 V9"/></svg></div>
-        <div>
-          <h3>Pontualidade e segurança operacional</h3>
-          <p>Acompanhamento do turno noturno e cobrança ao fornecedor: pontualidade <strong>acima da meta</strong>. <strong>311 inspeções</strong> e <strong>162 desvios</strong> registrados (veículos e motoristas).</p>
-        </div>
+        <div><h3>Pontualidade e segurança operacional</h3><p><b>Coletivos:</b> turno noturno acompanhado de perto: pontualidade <strong>acima da meta</strong>. <strong>311 inspeções</strong> e <strong>162 desvios</strong> registrados em veículos e condutas de motoristas.</p></div>
       </div>
       <div class="item">
         <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#0b4a3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6 H30 L38 14 V42 H12Z"/><path d="M30 6 V14 H38"/><path d="M18 24 L22 28 L31 19"/><path d="M18 35 H32"/></svg></div>
-        <div>
-          <h3>Gestão contratual e relacionamento</h3>
-          <p>Correção de inconsistências no Sillion: medição mais confiável e menos retrabalho. Reuniões de performance fortalecidas com o fornecedor e as áreas clientes.</p>
-        </div>
+        <div><h3>Dados e indicadores mais confiáveis</h3><p><b>Coletivos e leves:</b> correção de inconsistências no Sillion e nos indicadores da frota, com <strong>medição mais confiável</strong>, menos retrabalho e análises mais assertivas.</p></div>
+      </div>
+      <div class="item">
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#0b4a3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="6"/><circle cx="33" cy="16" r="6"/><path d="M5 40 Q5 27 16 27 Q24 27 25 34"/><path d="M23 34 Q24 27 33 27 Q43 27 43 40"/></svg></div>
+        <div><h3>Fornecedores e áreas clientes</h3><p><b>Coletivos e leves:</b> reuniões de performance e acompanhamento de prazos e entregas, com mais <strong>alinhamento com os usuários</strong>.</p></div>
       </div>
     </div>
   </section>
@@ -184,31 +184,26 @@
     <div class="items">
       <div class="item">
         <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#8a5d12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 34 H42 V39 Q42 41 40 41 H8 Q6 41 6 39Z"/><path d="M10 34 Q10 16 24 14 Q38 16 38 34"/><path d="M20 14 V24 M28 14 V24"/><path d="M19 14 Q24 11 29 14"/></svg></div>
-        <div>
-          <h3>Atuação mais preventiva</h3>
-          <p>Mais presença em campo junto aos motoristas e ao SESMT do fornecedor, participando dos DSS, e monitoramento das rotas críticas do turno noturno para <strong>agir antes dos atrasos</strong>.</p>
-        </div>
+        <div><h3>Atuação mais preventiva</h3><p><b>Coletivos:</b> mais presença em campo (DSS, SESMT do fornecedor) e monitoramento das rotas críticas do turno noturno. <b>Leves:</b> antecipar veículos com tendência de indisponibilidade, <strong>reduzindo impactos nas áreas clientes</strong>.</p></div>
       </div>
       <div class="item">
         <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#8a5d12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="12" width="24" height="24" rx="3"/><rect x="19" y="19" width="10" height="10" rx="1"/><path d="M18 5 V12 M24 5 V12 M30 5 V12 M18 36 V43 M24 36 V43 M30 36 V43 M5 18 H12 M5 24 H12 M5 30 H12 M36 18 H43 M36 24 H43 M36 30 H43"/></svg></div>
-        <div>
-          <h3>Dados e automação</h3>
-          <p>Acelerar a <strong>automação dos controles</strong> de ocupação, programação extra e operação, e validar melhor, junto ao fornecedor, os dados de ocupação e do Sillion.</p>
-        </div>
+        <div><h3>Automação dos controles</h3><p><b>Coletivos e leves:</b> parte dos controles ainda é manual. Faltou <strong>automatizar</strong> ocupação, programação extra e indicadores da frota leve, <strong>integrando as bases de dados</strong>.</p></div>
       </div>
       <div class="item">
-        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#8a5d12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="32" height="26" rx="5"/><path d="M8 24 H40"/><path d="M14 10 V24 M24 10 V24 M34 10 V24"/><circle cx="15" cy="38" r="3"/><circle cx="33" cy="38" r="3"/></svg></div>
-        <div>
-          <h3>Transformar oportunidades em resultados</h3>
-          <p>Avançar com as áreas clientes no aproveitamento de <strong>vagas ociosas</strong> e no <strong>compartilhamento de rotas</strong>, concluir as iniciativas de redução de custos e acompanhar os ganhos.</p>
-        </div>
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#8a5d12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="22" cy="10" rx="14" ry="5"/><path d="M8 10 V34 Q8 39 22 39"/><path d="M36 10 V22"/><path d="M8 22 Q8 27 22 27"/><path d="M28 36 L33 41 L43 30"/></svg></div>
+        <div><h3>Validação e governança dos dados</h3><p><b>Coletivos e leves:</b> reforçar, junto aos fornecedores, a <strong>validação dos dados</strong> de ocupação e do Sillion e a governança das informações da frota.</p></div>
+      </div>
+      <div class="item">
+        <div class="ic"><svg viewBox="0 0 48 48" fill="none" stroke="#8a5d12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 8 Q40 8 40 20 L26 34 L14 22Z"/><circle cx="31" cy="17" r="3"/><path d="M14 22 L7 22 L13 15 L20 15"/><path d="M26 34 L26 41 L33 35 L33 28"/><path d="M12 30 Q6 32 6 42 Q16 42 18 36"/></svg></div>
+        <div><h3>Agilidade para gerar resultados</h3><p><b>Coletivos e leves:</b> avançar com as áreas clientes em <strong>vagas ociosas</strong> e <strong>compartilhamento de rotas</strong>, e implementar mais rápido as otimizações já mapeadas, acompanhando os ganhos.</p></div>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
   <div class="foot">
-    <div class="ln"></div><span>EFICIÊNCIA OPERACIONAL</span><div class="bar"></div><span>SEGURANÇA</span><div class="bar"></div><span>PONTUALIDADE</span><div class="ln"></div>
+    <div class="ln"></div><span>EFICIÊNCIA OPERACIONAL</span><div class="bar"></div><span>SEGURANÇA</span><div class="bar"></div><span>QUALIDADE DOS DADOS</span><div class="ln"></div>
   </div>
 
   <svg class="corner" viewBox="0 0 260 120"><path d="M260 0 C220 60 140 100 0 120 H260Z" fill="#0b4a3a"/><path d="M260 30 C230 72 170 104 80 120 H260Z" fill="#0f6b52"/></svg>
